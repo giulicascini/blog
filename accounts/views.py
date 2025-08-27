@@ -41,17 +41,6 @@ def about_me(request):
         "user": request.user
     })
 
-@login_required
-def profile_edit(request):
-    profile = Profile.objects.get(user=request.user)
-    if request.method == 'POST':
-        form = ProfileForm(request.POST, request.FILES, instance=profile)
-        if form.is_valid():
-            form.save()
-            return redirect('profile')
-    else:
-        form = ProfileForm(instance=profile)
-    return render(request, 'accounts/profile_edit.html', {'form': form})
 
 def profile_view(request):
     try:
@@ -65,8 +54,9 @@ from django.shortcuts import render, redirect
 from .forms import ProfileForm
 
 def profile_edit(request):
+    profile = request.user.profile
     if request.method == "POST":
-        form = ProfileForm(request.POST, instance=request.user.profile)
+        form = ProfileForm(request.POST, request.FILES, instance=profile)
         if form.is_valid():
             form.save()
             return redirect("accounts:profile")  # ✅ corregido
