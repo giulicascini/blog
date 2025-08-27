@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Blog - Páginas{% endblock %}
+
+{% block content %}
+<h1>Listado de Páginas</h1>
+
+{% if pages %}
+  <ul>
+    {% for page in pages %}
+      <li>
+        <a href="{% url 'pages:page_detail' page.pk %}">{{ page.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No hay páginas aún.</p>
+{% endif %}
+{% endblock %}

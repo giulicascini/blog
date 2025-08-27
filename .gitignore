@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.env
+.venv/
+
+
+# Django
+*.log
+*.pot
+*.pyc
+local_settings.py
+
+
+# BD + media
+/db.sqlite3
+/media/
+
+
+# OS/IDE
+.DS_Store
+.idea/
+.vscode/

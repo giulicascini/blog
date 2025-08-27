@@ -1,0 +1,6 @@
+<h2>¿Seguro que quieres borrar "{{ page.title }}"?</h2>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirmar</button>
+</form>
+<a href="{% url 'pages:page_detail' page.pk %}">Cancelar</a>

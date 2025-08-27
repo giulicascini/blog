@@ -1,0 +1,4 @@
+<h2>{{ message.subject }}</h2>
+<p><strong>De:</strong> {{ message.sender.username }}</p>
+<p>{{ message.body }}</p>
+<a href="{% url 'messaging:inbox' %}">Volver a inbox</a>

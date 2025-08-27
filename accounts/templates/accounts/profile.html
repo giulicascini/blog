@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Perfil de {{ profile.user.username }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-lg p-4">
+    <h2 class="mb-3">👤 Perfil de {{ profile.user.username }}</h2>
+    <p><strong>Email:</strong> {{ profile.user.email }}</p>
+    <p><strong>Bio:</strong> {{ profile.bio }}</p>
+
+    <a href="{% url 'accounts:profile_edit' %}" class="btn btn-primary mt-3">Editar perfil</a>
+    <a href="{% url 'pages:page_list' %}" class="btn btn-secondary mt-3">Volver al Blog</a>
+    <a href="{% url 'accounts:password_change' %}" class="btn btn-warning">Cambiar contraseña</a>
+
+</div>
+{% endblock %}
+

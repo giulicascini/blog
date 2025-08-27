@@ -1,0 +1,25 @@
+<h2>{{ page.title }}</h2>
+{% if page.subtitle %}
+  <h3>{{ page.subtitle }}</h3>
+{% endif %}
+
+<p>{{ page.content|safe }}</p>
+
+{% if page.image %}
+  <img src="{{ page.image.url }}" alt="{{ page.title }}" style="max-width: 400px; height: auto;">
+{% endif %}
+
+<p>
+  <small>Publicado el {{ page.created_at|date:"d/m/Y H:i" }} 
+  por <strong>{{ page.author.username }}</strong></small>
+</p>
+
+<hr>
+
+{% if user == page.author %}
+  <a href="{% url 'pages:page_edit' page.pk %}" class="btn btn-warning">✏️ Editar</a>
+  <a href="{% url 'pages:page_delete' page.pk %}" class="btn btn-danger">🗑️ Borrar</a>
+{% endif %}
+
+<a href="{% url 'pages:page_list' %}" class="btn btn-secondary">⬅️ Volver</a>
+

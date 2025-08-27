@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Editar Perfil{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Editar Perfil</h4>
+        </div>
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- Renderizado campo por campo con clases de Bootstrap -->
+                <div class="mb-3">
+                    <label for="id_bio" class="form-label">Biografía</label>
+                    <textarea name="bio" id="id_bio" rows="3" class="form-control">{{ form.bio.value }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_avatar" class="form-label">Foto de perfil</label>
+                    {{ form.avatar }}
+                </div>
+
+                <button type="submit" class="btn btn-success">Guardar cambios</button>
+                <a href="{% url 'accounts:profile' %}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

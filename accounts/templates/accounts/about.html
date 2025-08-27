@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  <h1>Acerca de mí</h1>
+  <div class="card p-4 shadow-lg">
+    <p><strong>Usuario:</strong> {{ user.username }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Bio:</strong> {{ user.profile.bio }}</p>
+  </div>
+</div>
+{% endblock %}
+
